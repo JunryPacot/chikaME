@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>ChikaMe — Random Philippines Text, Voice & Video Chat</title>
+  <meta name="description" content="Connect with random people across the Philippines via Text, Voice, or Video Call. No login required." />
+  <meta name="theme-color" content="#d94826" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0" title="Back to Home">
+      <div class="brand-mark" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+      </div>
+      <span class="brand-name">Chika<span>Me</span></span>
+      <span class="ph-badge">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Philippines
+      </span>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="online-pill" title="Active users online">
+        <span class="live-dot"></span>
+        <span id="onlineCount">1</span> online
+      </div>
+      <button type="button" id="soundToggleBtn" class="icon-btn" title="Toggle notification sounds" aria-label="Toggle notification sounds">
+        <svg id="soundOnIcon" class="icon" viewBox="0 0 24 24">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg id="soundOffIcon" class="icon hidden" viewBox="0 0 24 24">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="22" y1="9" x2="16" y2="15"/>
+          <line x1="16" y1="9" x2="22" y2="15"/>
+        </svg>
+      </button>
+      <button type="button" id="themeToggleBtn" class="icon-btn" title="Switch light / dark theme" aria-label="Switch theme">
+        <svg id="moonIcon" class="icon" viewBox="0 0 24 24">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+        <svg id="sunIcon" class="icon hidden" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- LOBBY VIEW -->
+  <main id="lobbyView" class="lobby">
+    <!-- Left Column (Editorial Info + Credit) -->
+    <div class="hero-column lobby-mobile-order-info">
+      <div class="eyebrow anim-enter">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Zero Login • Philippines Exclusive
+      </div>
+
+      <h1 class="hero-title anim-enter anim-delay-1">
+        Real Pinoy conversations, <span class="accent-underline">instantly.</span>
+      </h1>
+
+      <p class="hero-lead anim-enter anim-delay-2">
+        Drop into a random text chat, low-data voice call, or blur-first video call with someone anywhere in the Philippines. No accounts, no feeds, just real-time talk.
+      </p>
+
+      <div class="feature-list anim-enter anim-delay-2">
+        <div class="feature-item">
+          <div class="feature-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>Blur-First Safe Reveal</h3>
+            <p>Incoming video stays blurred until you choose to reveal it. Stay in control every match.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div>
+            <h3>Seamless Call Upgrade</h3>
+            <p>Start with text chat and switch to a voice or video call mid-conversation with mutual consent.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div>
+            <h3>Built for Scale &amp; Pinoy Networks</h3>
+            <p>Indexed O(1) matchmaking and peer-to-peer WebRTC tuned for smooth 4G/5G and Wi-Fi calls.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Developer Credit -->
+      <footer class="credit-card anim-enter anim-delay-3">
+        <div class="credit-icon" aria-hidden="true">
+          <svg class="icon icon-sm" viewBox="0 0 24 24">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <div>
+          Developed by Filipino Developer <strong>Junry Pacot</strong> — he was bored, that is why he vibe-coded this for fun only. Enjoy using!
+        </div>
+      </footer>
+    </div>
+
+    <!-- Right Column (Session Launcher Card) -->
+    <section class="setup-card lobby-mobile-order-card anim-enter anim-delay-1">
+      <div class="card-head">
+        <h2>Start a Session</h2>
+        <span class="card-head-tag">No Sign-Up</span>
+      </div>
+
+      <!-- Mode Selector with Live Per-Mode Activity Counts -->
+      <div class="field-group">
+        <div class="field-label-row">
+          <label class="field-label">Connection Mode</label>
+          <span class="field-hint" id="busiestModeHint">Live room activity</span>
+        </div>
+        <div class="mode-grid" id="modeGrid">
+          <button type="button" class="mode-btn active" data-mode="text">
+            <div class="mode-top-row">
+              <span class="mode-icon-wrap">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span class="mode-count-pill" id="modeCountText">
+                <span class="mini-dot"></span>
+                <span class="count-num">0</span>
+              </span>
+            </div>
+            <span class="mode-title">Text Only</span>
+            <span class="mode-desc">Chat &amp; upgrade later</span>
+            <span class="most-active-tag hidden" id="mostActiveText">Most Active</span>
+          </button>
+
+          <button type="button" class="mode-btn" data-mode="voice">
+            <div class="mode-top-row">
+              <span class="mode-icon-wrap">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              </span>
+              <span class="mode-count-pill" id="modeCountVoice">
+                <span class="mini-dot"></span>
+                <span class="count-num">0</span>
+              </span>
+            </div>
+            <span class="mode-title">Voice Call</span>
+            <span class="mode-desc">Low-data audio + text</span>
+            <span class="most-active-tag hidden" id="mostActiveVoice">Most Active</span>
+          </button>
+
+          <button type="button" class="mode-btn" data-mode="video">
+            <div class="mode-top-row">
+              <span class="mode-icon-wrap">
+                <svg class="icon" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+              </span>
+              <span class="mode-count-pill" id="modeCountVideo">
+                <span class="mini-dot"></span>
+                <span class="count-num">0</span>
+              </span>
+            </div>
+            <span class="mode-title">Video Call</span>
+            <span class="mode-desc">Safe reveal + text</span>
+            <span class="most-active-tag hidden" id="mostActiveVideo">Most Active</span>
+          </button>
+
+          <button type="button" class="mode-btn" data-mode="gc">
+            <div class="mode-top-row">
+              <span class="mode-icon-wrap">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span class="mode-count-pill" id="modeCountGc">
+                <span class="mini-dot"></span>
+                <span class="count-num">0</span>
+              </span>
+            </div>
+            <span class="mode-title">Group Chat</span>
+            <span class="mode-desc">Random Pinoy GC (chat only)</span>
+            <span class="most-active-tag hidden" id="mostActiveGc">Most Active</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Nickname, Gender, Region, Vibe -->
+      <div class="inputs-row">
+        <div class="field-group field-full">
+          <label class="field-label" for="nicknameInput">Temporary Nickname (Optional)</label>
+          <input
+            type="text"
+            id="nicknameInput"
+            class="text-input"
+            placeholder="e.g. Kuya J, Ate M, or leave blank"
+            maxlength="24"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">I am a</label>
+          <div class="gender-segmented" id="genderSelector">
+            <button type="button" class="seg-btn active" data-gender="boy">Boy</button>
+            <button type="button" class="seg-btn" data-gender="girl">Girl</button>
+            <button type="button" class="seg-btn" data-gender="unspecified">Hidden</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="lookingForSelect">Match With</label>
+          <select id="lookingForSelect" class="select-input">
+            <option value="any">Anyone</option>
+            <option value="girl">Girl</option>
+            <option value="boy">Boy</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="regionSelect">Region / Dialect</label>
+          <select id="regionSelect" class="select-input">
+            <option value="Any PH">Any PH</option>
+            <option value="NCR / Metro Manila">NCR / Metro Manila</option>
+            <option value="Luzon">Luzon</option>
+            <option value="Visayas">Visayas</option>
+            <option value="Mindanao">Mindanao</option>
+            <option value="Tagalog">Tagalog</option>
+            <option value="Bisaya / Cebuano">Bisaya / Cebuano</option>
+            <option value="Ilocano">Ilocano</option>
+            <option value="Hiligaynon / Ilonggo">Hiligaynon / Ilonggo</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="vibeSelect">Mood / Vibe</label>
+          <select id="vibeSelect" class="select-input">
+            <option value="Kahit Ano">Kahit Ano</option>
+            <option value="Chika & Kwento">Chika &amp; Kwento</option>
+            <option value="Late-Night Deep Talks">Late-Night Deep Talks</option>
+            <option value="Study Buddy">Study Buddy</option>
+            <option value="Kanta / Jamming">Kanta / Jamming</option>
+            <option value="Sawi / Rant">Sawi / Rant</option>
+            <option value="Gaming">Gaming</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Interest Tags -->
+      <div class="field-group">
+        <label class="field-label" for="tagInput">Interest Tags (Press Enter to Add)</label>
+        <div class="tag-box" id="tagBox">
+          <div class="tag-list" id="tagList"></div>
+          <input
+            type="text"
+            id="tagInput"
+            class="tag-input"
+            placeholder="Add tag (OPM, MLBB, Coffee)..."
+            maxlength="24"
+          />
+        </div>
+        <div class="quick-tags">
+          <button type="button" class="quick-tag" data-tag="OPM">#OPM</button>
+          <button type="button" class="quick-tag" data-tag="MLBB">#MLBB</button>
+          <button type="button" class="quick-tag" data-tag="Coffee">#Coffee</button>
+          <button type="button" class="quick-tag" data-tag="Bini">#Bini</button>
+          <button type="button" class="quick-tag" data-tag="Kpop">#Kpop</button>
+          <button type="button" class="quick-tag" data-tag="Anime">#Anime</button>
+          <button type="button" class="quick-tag" data-tag="LateNight">#LateNight</button>
+        </div>
+      </div>
+
+      <button type="button" id="startBtn" class="start-btn">
+        <span>Find Someone to Talk To</span>
+        <svg class="icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+
+      <p class="safety-note">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        18+ recommended. Be respectful — 3 reports trigger an automatic suspension.
+      </p>
+    </section>
+  </main>
+
+  <!-- ACTIVE ROOM VIEW -->
+  <main id="roomView" class="room hidden">
+    <!-- Room Bar -->
+    <div class="room-bar">
+      <div class="partner-info">
+        <div class="partner-avatar" id="partnerAvatar" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div style="min-width: 0;">
+          <div class="partner-name-row">
+            <span class="partner-name" id="partnerName">Searching...</span>
+            <span class="gender-pill hidden" id="partnerGenderPill">Boy</span>
+            <span class="security-pill hidden" id="securityPill" title="Zero-log session security">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span id="securityLabel">Zero-Log</span>
+            </span>
+            <span class="latency-pill" id="latencyPill" title="Server latency">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              <span id="latencyValue">-- ms</span>
+            </span>
+          </div>
+          <div class="partner-meta" id="partnerMeta">Looking for a Pinoy online</div>
+        </div>
+      </div>
+
+      <div class="room-actions">
+        <button type="button" id="gcMembersBtn" class="action-btn hidden" title="View Group Members">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="btn-text-desktop">Members</span>
+        </button>
+
+        <button type="button" id="upgradeVoiceBtn" class="action-btn hidden" title="Switch to Voice Call">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <span class="btn-text-desktop">Voice</span>
+        </button>
+
+        <button type="button" id="upgradeVideoBtn" class="action-btn hidden" title="Switch to Video Call">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+          <span class="btn-text-desktop">Video</span>
+        </button>
+
+        <button type="button" id="reportBtn" class="action-btn danger hidden" title="Report & Disconnect">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          <span class="btn-text-desktop">Report</span>
+        </button>
+
+        <button type="button" id="nextBtn" class="action-btn primary" title="Next Match (Esc)">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          <span>Next</span>
+          <span class="kbd-hint">ESC</span>
+        </button>
+
+        <button type="button" id="stopBtn" class="action-btn" title="Leave to Lobby">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span class="btn-text-desktop">Leave</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Reconnect Banner (Mobile Wi-Fi/4G Switch Recovery) -->
+    <div id="reconnectBanner" class="reconnect-banner hidden" role="alert">
+      <svg class="icon icon-sm spin-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+      <span id="reconnectBannerText">Connection interrupted — Reconnecting...</span>
+    </div>
+
+    <!-- Upgrade Banner -->
+    <div id="upgradeBanner" class="upgrade-banner hidden">
+      <div class="upgrade-banner-left">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span id="upgradeBannerText">Partner wants to switch to a call</span>
+      </div>
+      <div class="upgrade-banner-actions">
+        <button type="button" id="acceptUpgradeBtn" class="mini-btn accept">Accept</button>
+        <button type="button" id="declineUpgradeBtn" class="mini-btn decline">Decline</button>
+      </div>
+    </div>
+
+    <!-- Split Workspace -->
+    <div id="roomWorkspace" class="room-workspace mode-text">
+      <!-- Media Stage -->
+      <section id="mediaStage" class="media-stage hidden">
+        <!-- Video Stage -->
+        <div id="videoContainer" class="video-container hidden">
+          <div class="remote-video-wrap">
+            <video id="remoteVideo" class="blurred" autoplay playsinline></video>
+            <div id="blurOverlay" class="blur-overlay">
+              <div class="blur-card">
+                <div class="blur-icon-wrap">
+                  <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3>Safe Reveal Active</h3>
+                <p>Remote video starts blurred for your privacy and safety.</p>
+                <button type="button" id="unblurBtn" class="unblur-btn">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  Reveal Video
+                </button>
+              </div>
+            </div>
+            <div class="video-label" id="remoteVideoLabel">Stranger</div>
+          </div>
+
+          <div class="local-video-wrap">
+            <video id="localVideo" autoplay playsinline muted></video>
+            <div class="video-label">You</div>
+          </div>
+        </div>
+
+        <!-- Voice Stage -->
+        <div id="voiceContainer" class="voice-container hidden">
+          <audio id="remoteAudio" autoplay playsinline></audio>
+          <div class="voice-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <h3 id="voiceStatusTitle">Connecting Audio...</h3>
+          <p id="voiceTimer" class="voice-timer">00:00</p>
+        </div>
+
+        <!-- Media Controls -->
+        <div class="media-controls">
+          <button type="button" id="toggleMicBtn" class="ctrl-btn" title="Mute / Unmute Mic">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            <span class="ctrl-label" id="micLabel">Mute</span>
+          </button>
+
+          <button type="button" id="toggleCamBtn" class="ctrl-btn hidden" title="Turn Camera On / Off">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+            <span class="ctrl-label" id="camLabel">Cam Off</span>
+          </button>
+
+          <button type="button" id="flipCamBtn" class="ctrl-btn hidden" title="Switch Front / Back Camera">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            <span class="ctrl-label">Flip</span>
+          </button>
+
+          <button type="button" id="reblurBtn" class="ctrl-btn hidden" title="Toggle Remote Video Blur">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="ctrl-label" id="blurLabel">Blur</span>
+          </button>
+
+          <button type="button" id="endCallBtn" class="ctrl-btn end-call" title="Stop Call & Return to Text Chat">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="22" y1="2" x2="2" y2="22"/></svg>
+            <span class="ctrl-label">Stop Call</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Chat Panel -->
+      <section class="chat-panel">
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div id="typingIndicator" class="typing-indicator hidden">
+          <span class="typing-dots"><i></i><i></i><i></i></span>
+          <span id="typingText">Partner is typing</span>
+        </div>
+
+        <!-- Messenger-Style Reply / Edit Context Bar -->
+        <div id="composerContextBar" class="composer-context hidden">
+          <div class="composer-context-body">
+            <span class="composer-context-title" id="composerContextTitle">Replying to Partner</span>
+            <span class="composer-context-preview" id="composerContextPreview"></span>
+          </div>
+          <button type="button" id="cancelContextBtn" class="icon-btn" aria-label="Cancel reply or edit">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Emoji Picker Popover (Conversation Only) -->
+        <div id="emojiPicker" class="picker-popover hidden" role="dialog" aria-label="Emoji picker">
+          <div class="picker-tabs" id="emojiTabs">
+            <button type="button" class="picker-tab active" data-cat="smileys">Smileys</button>
+            <button type="button" class="picker-tab" data-cat="gestures">Gestures</button>
+            <button type="button" class="picker-tab" data-cat="hearts">Love</button>
+            <button type="button" class="picker-tab" data-cat="fun">Vibes</button>
+            <button type="button" class="picker-tab" data-cat="food">Food</button>
+            <button type="button" class="picker-tab" data-cat="animals">Cute</button>
+          </div>
+          <div class="emoji-grid" id="emojiGrid"></div>
+        </div>
+
+        <!-- Animated Reaction GIF Picker Popover -->
+        <div id="gifPicker" class="picker-popover hidden" role="dialog" aria-label="Animated GIF picker">
+          <div class="picker-header">
+            <span class="picker-title">Pinoy &amp; Reaction GIFs</span>
+            <span class="picker-sub">Instant animated cards</span>
+          </div>
+          <div class="gif-grid" id="gifGrid"></div>
+        </div>
+
+        <form id="chatForm" class="chat-input-bar">
+          <input
+            type="file"
+            id="mediaFileInput"
+            class="hidden"
+            accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"
+          />
+          <button type="button" id="mediaUploadBtn" class="composer-tool-btn" title="Send Photo or Video (Max 4 MB)" disabled>
+            <svg class="icon" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </button>
+          <button type="button" id="emojiBtn" class="composer-tool-btn" title="Emojis" disabled>
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </button>
+          <button type="button" id="gifBtn" class="composer-tool-btn gif-badge-btn" title="Send Animated GIF" disabled>
+            <span>GIF</span>
+          </button>
+          <button type="button" id="icebreakerBtn" class="composer-tool-btn" title="Drop a Pinoy Icebreaker" disabled>
+            <svg class="icon" viewBox="0 0 24 24"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></svg>
+          </button>
+          <div class="chat-input-wrap">
+            <input
+              type="text"
+              id="chatInput"
+              class="chat-input"
+              placeholder="Write a message..."
+              autocomplete="off"
+              maxlength="1000"
+              disabled
+            />
+            <span id="charCounter" class="char-counter hidden">0/1000</span>
+          </div>
+          <button type="submit" id="sendBtn" class="send-btn" disabled>
+            <span id="sendBtnLabel">Send</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Full-Screen Media Lightbox -->
+  <div id="mediaLightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Media preview">
+    <div class="lightbox-wrap">
+      <button type="button" id="closeLightboxBtn" class="lightbox-close" aria-label="Close media preview">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img id="lightboxImg" class="lightbox-media hidden" alt="Shared image" />
+      <video id="lightboxVideo" class="lightbox-media hidden" controls autoplay playsinline></video>
+    </div>
+  </div>
+
+  <!-- Structured Report Modal -->
+  <div id="reportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title-group">
+          <span class="modal-icon-danger">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          </span>
+          <h3 id="reportModalTitle">Report &amp; Disconnect</h3>
+        </div>
+        <button type="button" id="closeReportModal" class="icon-btn" aria-label="Close report dialog">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc">Select the reason for reporting this session. The user will be disconnected immediately and flagged anonymously.</p>
+      <div class="report-options" id="reportOptions">
+        <button type="button" class="report-option" data-reason="nudity">Inappropriate or Explicit Content</button>
+        <button type="button" class="report-option" data-reason="harassment">Harassment, Threats, or Hate Speech</button>
+        <button type="button" class="report-option" data-reason="spam">Spam, Bot, or Scam Attempt</button>
+        <button type="button" class="report-option" data-reason="underage">Suspected Underage User</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Group Chat Member List Modal -->
+  <div id="gcMembersModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gcMembersTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title-group">
+          <span class="feature-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <h3 id="gcMembersTitle">Group Members</h3>
+        </div>
+        <button type="button" id="closeGcMembersModal" class="icon-btn" aria-label="Close member list">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc">Mute anyone locally or report abusive members. 3 member reports automatically remove a user from the group.</p>
+      <div id="gcMembersList" class="gc-members-list"></div>
+    </div>
+  </div>
+
+  <!-- 18+ Community Guidelines Gate (First Visit Only) -->
+  <div id="ageGateModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title-group">
+          <span class="feature-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3 id="ageGateTitle">Welcome to ChikaMe</h3>
+        </div>
+      </div>
+      <p class="modal-desc">
+        Before entering, please confirm that you are <strong>18 years or older</strong> and agree to our community safety rules:
+      </p>
+      <ul class="rules-list">
+        <li>No nudity, explicit content, or harassment.</li>
+        <li>No phishing links, scams, or spam bots.</li>
+        <li>Zero chat logs are stored; 3 reports trigger an automatic suspension.</li>
+      </ul>
+      <button type="button" id="acceptAgeGateBtn" class="start-btn" style="margin-top: 14px;">
+        <span>I am 18+ and Agree</span>
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+</body>
+</html>
